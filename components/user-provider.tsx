@@ -30,7 +30,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
       try {
         const mod = await import("@farcaster/miniapp-sdk");
         const sdk = mod.sdk;
-        const context = sdk.context;
+        const context = await sdk.context;
         const contextUser = context?.user;
 
         if (!cancelled && contextUser?.fid) {
